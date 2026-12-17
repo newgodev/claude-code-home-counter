@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Claude Code Stats</title>
+    <title>Claude Code &amp; Antigravity Stats</title>
     <style>
       :root {
         color-scheme: dark;
@@ -11,11 +11,12 @@
         --card: #2b2a27;
         --line: rgba(255, 255, 255, 0.1);
         --tile: rgba(255, 255, 255, 0.05);
-        --ghost: rgba(255, 255, 255, 0.08);
+        --ghost: rgba(255, 255, 255, 0.09);
         --txt: #f5f4ef;
         --muted: #a3a29b;
         --faint: #7c7b75;
         --accent: 15 63%;
+        --ag: 199 85%;
       }
       * {
         margin: 0;
@@ -37,15 +38,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px 16px;
+        padding: 20px 14px;
       }
       .card {
         width: 100%;
-        max-width: 480px;
+        max-width: 500px;
         display: flex;
         flex-direction: column;
-        gap: 20px;
-        padding: 8px 12px 12px;
+        gap: 14px;
+        padding: 10px 12px 12px;
         border: 1px solid var(--line);
         border-radius: 12px;
         background: var(--card);
@@ -53,7 +54,7 @@
       .head {
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
         min-width: 0;
       }
       .seg {
@@ -62,10 +63,10 @@
       }
       .seg button {
         position: relative;
-        height: 30px;
-        padding: 0 10px;
+        height: 28px;
+        padding: 0 9px;
         font:
-          500 14px system-ui,
+          500 13px system-ui,
           sans-serif;
         color: var(--muted);
         background: none;
@@ -81,24 +82,42 @@
       .seg button:hover {
         color: var(--txt);
       }
-      .seg button.new::after {
-        content: "";
-        position: absolute;
-        top: 5px;
-        right: 3px;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: hsl(var(--accent) 64%);
-      }
-      .tile.cur {
-        cursor: pointer;
-      }
-      .tile.cur:hover {
-        background: var(--ghost);
-      }
       .flex1 {
         flex: 1;
+      }
+      .subbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: -6px;
+      }
+      .subbar .seg button {
+        height: 24px;
+        font-size: 11.5px;
+        padding: 0 8px;
+      }
+      .badge {
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 6px #22c55e;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .live-dot.demo {
+        background: hsl(199 89% 58%);
+        box-shadow: 0 0 6px hsl(199 89% 58%);
       }
       .body {
         display: flex;
@@ -108,19 +127,19 @@
       .tiles {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
+        gap: 5px;
       }
       .tile {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        padding: 8px;
-        border-radius: 5px;
+        padding: 8px 9px;
+        border-radius: 6px;
         background: var(--tile);
         min-width: 0;
       }
       .tile .k {
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
         white-space: nowrap;
         overflow: hidden;
@@ -135,15 +154,30 @@
         text-overflow: ellipsis;
       }
       .tile .v.sm {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         padding-top: 2px;
+      }
+      .tile.cur {
+        cursor: pointer;
+      }
+      .tile.cur:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .subl {
+        font-size: 10px;
+        color: var(--muted);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-variant-numeric: tabular-nums;
       }
       .heat {
         display: flex;
         gap: 3px;
         width: 100%;
-        margin-top: 4px;
+        margin-top: 3px;
       }
       .heat .col {
         display: flex;
@@ -163,22 +197,25 @@
       .foot {
         display: flex;
         justify-content: space-between;
-        gap: 10px;
-        font-size: 12px;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
         color: var(--muted);
         padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
       }
       .foot .u {
         color: var(--faint);
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
       .chart {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        grid-template-rows: 160px auto;
-        column-gap: 11px;
-        row-gap: 8px;
-        padding: 8px 10px 5px 3px;
+        grid-template-rows: 154px auto;
+        column-gap: 10px;
+        row-gap: 7px;
+        padding: 6px 8px 4px 2px;
         font-size: 11px;
         color: var(--muted);
       }
@@ -197,7 +234,7 @@
       .plot {
         display: flex;
         min-width: 0;
-        height: 160px;
+        height: 154px;
       }
       .bar {
         flex: 1;
@@ -234,13 +271,13 @@
       .rows {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 4px;
       }
       .row {
         display: flex;
         align-items: center;
-        gap: 4px;
-        font-size: 12px;
+        gap: 6px;
+        font-size: 11.5px;
       }
       .row .sq {
         width: 8px;
@@ -254,20 +291,32 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        font-weight: 500;
       }
       .row .io {
         color: var(--muted);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+        font-size: 10.5px;
       }
       .row .pc {
-        width: 56px;
+        width: 42px;
         text-align: right;
         font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .sec-h {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--faint);
+        margin-top: 4px;
+        display: flex;
+        justify-content: space-between;
       }
       .more {
         align-self: flex-start;
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
         background: none;
         border: 0;
@@ -288,7 +337,7 @@
         color: var(--txt);
         display: none;
         z-index: 9;
-        max-width: 240px;
+        max-width: 260px;
       }
       .tip b {
         display: block;
@@ -311,22 +360,27 @@
         font-size: 12px;
         color: var(--muted);
       }
-      .subl {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.35;
-      }
       .unitbar {
         display: flex;
-        justify-content: flex-end;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
       }
       .unitbar .seg button {
-        height: 24px;
-        font-size: 12px;
+        height: 23px;
+        font-size: 11.5px;
         padding: 0 8px;
+      }
+      .srcsum {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
       }
       .line {
         cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .line:hover {
         color: var(--txt);
@@ -339,12 +393,12 @@
       }
       .lane {
         display: grid;
-        grid-template-columns: 118px minmax(0, 1fr);
+        grid-template-columns: 126px minmax(0, 1fr);
         gap: 8px;
         align-items: center;
       }
       .lane .ln {
-        font-size: 12px;
+        font-size: 11.5px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -374,7 +428,7 @@
       }
       .lx {
         display: grid;
-        grid-template-columns: 118px minmax(0, 1fr);
+        grid-template-columns: 126px minmax(0, 1fr);
         gap: 8px;
         font-size: 11px;
         color: var(--muted);
@@ -389,7 +443,7 @@
         white-space: nowrap;
       }
       .rec {
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
       }
     </style>
@@ -400,14 +454,21 @@
         <div class="seg" id="tabs">
           <button data-t="overview" class="on">Overview</button
           ><button data-t="models">Models</button
-          ><button data-t="parallel" class="new" title="New">Parallel</button>
+          ><button data-t="parallel">Parallel</button>
         </div>
         <span class="flex1"></span>
         <div class="seg" id="ranges">
           <button data-r="all" class="on">All</button><button data-r="30d">30d</button
-          ><button data-r="7d">7d</button
-          ><button data-r="today" class="new" title="New">Today</button>
+          ><button data-r="7d">7d</button><button data-r="today">Today</button>
         </div>
+      </div>
+      <div class="subbar">
+        <div class="seg" id="sources">
+          <button data-src="all" class="on">All</button
+          ><button data-src="ag">Antigravity</button
+          ><button data-src="claude">Claude</button>
+        </div>
+        <span class="badge" id="liveBadge"><span class="live-dot"></span>Live</span>
       </div>
       <div class="body" id="body"></div>
     </div>
@@ -426,11 +487,22 @@
         ["The Lord of the Rings", 576e3],
         ["War and Peace", 73e4],
       ];
-      const pick = Math.random();
       let tab = "overview",
         range = "all",
+        srcFilter = "all",
         showAll = false,
         unit = "tokens";
+      let forceCur = null;
+      (() => {
+        const h = (location.hash || "").replace(/^#/, "").split("&");
+        for (const p of h) {
+          if (["overview", "models", "parallel"].includes(p)) tab = p;
+          if (["all", "30d", "7d", "today"].includes(p)) range = p;
+          if (["ag", "claude"].includes(p)) srcFilter = p;
+          if (["tokens", "usd"].includes(p)) unit = p;
+          if (p.startsWith("cur=")) forceCur = p.slice(4).toUpperCase();
+        }
+      })();
       let day, STREAK, ALL, TODAYTOK;
       function key(dt) {
         return (
@@ -442,7 +514,7 @@
         );
       }
       function todayDate() {
-        const [y, m, d] = D.today.split("-").map(Number);
+        const [y, m, d] = (D.today || "2026-01-01").split("-").map(Number);
         return new Date(y, m - 1, d);
       }
       function fromKey() {
@@ -452,7 +524,7 @@
         t.setDate(t.getDate() - (n - 1));
         return key(t);
       }
-      // USD -> local currency. Rates are an approximate snapshot; edit freely. Covers Anthropic's main supported regions.
+      // USD -> local currency. Rates are an approximate snapshot; edit freely.
       const CUR = {
         USD: [1, "$"],
         EUR: [0.92, "\u20ac"],
@@ -482,8 +554,6 @@
         PHP: [57, "\u20b1"],
         IDR: [15800, "Rp "],
       };
-      // "Local" currency for the viewer, guessed from their browser region.
-      // The list of currencies is the code's to edit; the UI auto-picks the local one.
       const REGION_CUR = {
         US: "USD",
         AT: "EUR",
@@ -523,26 +593,23 @@
         PH: "PHP",
         ID: "IDR",
       };
-      // Where is the viewer? Time zone first (it follows the machine's location),
-      // browser language region second. Only Anthropic-supported regions get a
-      // local currency; everyone else sees USD.
       const TZ_REGION = {
         "Europe/London": "GB", "Europe/Dublin": "IE", "Europe/Paris": "FR", "Europe/Berlin": "DE",
         "Europe/Madrid": "ES", "Europe/Rome": "IT", "Europe/Amsterdam": "NL", "Europe/Brussels": "BE",
         "Europe/Vienna": "AT", "Europe/Lisbon": "PT", "Europe/Athens": "GR", "Europe/Helsinki": "FI",
         "Europe/Stockholm": "SE", "Europe/Oslo": "NO", "Europe/Copenhagen": "DK", "Europe/Warsaw": "PL",
         "Europe/Zurich": "CH", "Europe/Istanbul": "TR", "Asia/Tokyo": "JP", "Asia/Seoul": "KR",
-        "Asia/Taipei": "TW", "Asia/Singapore": "SG", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN",
-        "Asia/Bangkok": "TH", "Asia/Kuala_Lumpur": "MY", "Asia/Manila": "PH", "Asia/Jakarta": "ID",
-        "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Jerusalem": "IL", "Asia/Tel_Aviv": "IL",
-        "Pacific/Auckland": "NZ", "Pacific/Honolulu": "US", "Africa/Johannesburg": "ZA",
-        "America/Sao_Paulo": "BR", "America/Mexico_City": "MX", "America/Monterrey": "MX",
-        "America/Tijuana": "MX", "America/Cancun": "MX", "America/Toronto": "CA",
-        "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA",
-        "America/Halifax": "CA", "America/St_Johns": "CA", "America/Regina": "CA",
-        "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US",
-        "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Anchorage": "US",
-        "America/Detroit": "US", "America/Boise": "US",
+        "Asia/Taipei": "TW", "Asia/Singapore": "SG", "Asia/Kolkata": "IN",
+        "Asia/Calcutta": "IN", "Asia/Bangkok": "TH", "Asia/Kuala_Lumpur": "MY", "Asia/Manila": "PH",
+        "Asia/Jakarta": "ID", "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Jerusalem": "IL",
+        "Asia/Tel_Aviv": "IL", "Pacific/Auckland": "NZ", "Pacific/Honolulu": "US",
+        "Africa/Johannesburg": "ZA", "America/Sao_Paulo": "BR", "America/Mexico_City": "MX",
+        "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Cancun": "MX",
+        "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA",
+        "America/Winnipeg": "CA", "America/Halifax": "CA", "America/St_Johns": "CA",
+        "America/Regina": "CA", "America/New_York": "US", "America/Chicago": "US",
+        "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US",
+        "America/Anchorage": "US", "America/Detroit": "US", "America/Boise": "US",
       };
       function tzRegion() {
         try {
@@ -566,8 +633,6 @@
       }
       function guessLocalCur() {
         try {
-          // A known zone decides on its own: a zone outside the supported list ("?")
-          // means USD, even if the browser language says otherwise.
           const tzr = tzRegion();
           const region = tzr === "?" ? "" : tzr || langRegion();
           const c = REGION_CUR[region];
@@ -578,6 +643,7 @@
       }
       const LOCAL_CUR = guessLocalCur();
       let cur = (() => {
+        if (forceCur && CUR[forceCur]) return forceCur;
         try {
           const c = localStorage.getItem("cc_cur");
           return CUR[c] ? c : LOCAL_CUR;
@@ -610,7 +676,7 @@
         return fmt(c) + " " + cur;
       }
       function sr(n) {
-        if (n >= 999950000) return (n / 1e9).toFixed(1) + "B";
+        if (n >= 999950000) return (n / 1e9).toFixed(2) + "B";
         if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
         if (n >= 1e3) return Math.round(n / 1e3) + "k";
         return String(Math.round(n));
@@ -618,46 +684,95 @@
       function num(n) {
         return n.toLocaleString("en-US");
       }
+      const MNAME_MAP = {
+        "gemini-4-neon-xhigh": "Gemini 4 Neon (XHigh)",
+        "gemini-4-neon-high": "Gemini 4 Neon (High)",
+        "gemini-4-carbon-high": "Gemini 4 Carbon (High)",
+        "gemini-4-hydrogen-xhigh": "Gemini 4 Hydrogen (XH)",
+        "gemini-4-hydrogen-tiered-high": "Gemini 4 Hydrogen Tiered",
+        "gemini-4-hydrogen-tiered-xhigh": "Gemini 4 Hydrogen Tiered+",
+        "claude-opus-5-5-high": "Opus 5.5 (AG)",
+        "claude-sonnet-5-5-high": "Sonnet 5.5 (AG)",
+      };
+      function isAgModel(m) {
+        return m.startsWith("gemini-") || m.endsWith("-high") || m.endsWith("-xhigh");
+      }
+      function matchSrc(m) {
+        if (srcFilter === "all") return true;
+        return srcFilter === "ag" ? isAgModel(m) : !isAgModel(m);
+      }
       function mname(m) {
+        if (MNAME_MAP[m]) return MNAME_MAP[m];
+        if (m.startsWith("gemini-")) {
+          return m
+            .split("-")
+            .map((s) => (s === "xhigh" ? "(XH)" : s === "high" ? "(H)" : s.charAt(0).toUpperCase() + s.slice(1)))
+            .join(" ");
+        }
         const x = m.replace(/^claude-/, "").split("-");
         const fam = x[0].charAt(0).toUpperCase() + x[0].slice(1);
         const v = x.slice(1).filter((s) => /^\d+$/.test(s));
         return fam + (v.length ? " " + v.join(".") : "");
       }
-      function color(i) {
-        return "hsl(var(--accent) " + Math.min(88, 58 + 7 * i) + "%)";
+      function mcolor(k, i) {
+        if (k.includes("neon")) return k.includes("xhigh") ? "hsl(199 89% 58%)" : "hsl(199 85% 74%)";
+        if (k.includes("carbon")) return "hsl(268 83% 68%)";
+        if (k.includes("hydrogen")) return k.includes("tiered") ? "hsl(162 72% 48%)" : "hsl(174 72% 52%)";
+        if (k.endsWith("-high") || k.endsWith("-xhigh")) return "hsl(35 90% 60%)";
+        return "hsl(var(--accent) " + Math.min(86, 58 + 7 * i) + "%)";
       }
       function ranged() {
         const f = fromKey(),
-          ds = D.days.filter((x) => !f || x.d >= f);
+          ds = (D.days || []).filter((x) => !f || x.d >= f);
         let s = 0,
           m = 0,
           t = 0,
-          tok = 0;
+          tok = 0,
+          tin = 0,
+          tout = 0,
+          tca = 0,
+          cost = 0,
+          saved = 0;
         const bm = new Map(),
           u = new Map(),
           cm = new Map(),
           h = Array(24).fill(0);
         for (const x of ds) {
-          s += x.s;
-          m += x.m;
-          t += x.t;
-          tok += x.tok;
-          for (const [k, v] of Object.entries(x.bm)) bm.set(k, (bm.get(k) || 0) + v);
-          for (const [k, v] of Object.entries(x.u)) {
+          let dayTok = 0;
+          for (const [k, v] of Object.entries(x.bm || {})) {
+            if (!matchSrc(k)) continue;
+            dayTok += v;
+            bm.set(k, (bm.get(k) || 0) + v);
+          }
+          const ratio = x.tok > 0 ? dayTok / x.tok : srcFilter === "all" ? 1 : 0;
+          if (srcFilter === "all" || dayTok > 0) {
+            s += Math.round((x.s || 0) * ratio);
+            m += Math.round((x.m || 0) * ratio);
+            t += Math.round((x.t || 0) * ratio);
+            saved += (x.sv || 0) * ratio;
+          }
+          for (const [k, v] of Object.entries(x.u || {})) {
+            if (!matchSrc(k)) continue;
             const a = u.get(k) || [0, 0, 0, 0];
             for (let i = 0; i < 4; i++) a[i] += v[i];
+            tin += v[0];
+            tout += v[1];
+            tca += v[2];
             u.set(k, a);
           }
-          for (const [k, v] of Object.entries(x.cm || {})) cm.set(k, (cm.get(k) || 0) + v);
-          x.h.forEach((c, i) => (h[i] += c));
+          for (const [k, v] of Object.entries(x.cm || {})) {
+            if (!matchSrc(k)) continue;
+            cost += v;
+            cm.set(k, (cm.get(k) || 0) + v);
+          }
+          tok += dayTok;
+          (x.h || []).forEach((c, i) => (h[i] += Math.round(c * ratio)));
         }
-        const total = [...bm.values()].reduce((a, b) => a + b, 0);
         const models = [...bm.entries()]
           .map(([k, v]) => ({ k, v, u: u.get(k) || [0, 0, 0, 0], c: cm.get(k) || 0 }))
           .sort((a, b) => b.v - a.v)
-          .filter((x) => x.v >= total * 5e-4);
-        if (range === "today") {
+          .filter((x) => x.v > 0 && x.v >= tok * 1e-4);
+        if (range === "today" && Array.isArray(D.todayh)) {
           D.todayh.forEach((x, i) => (h[i] = x.m));
         }
         const pk = Math.max(...h);
@@ -666,7 +781,12 @@
           s,
           m,
           t,
-          tok: total,
+          tok,
+          tin,
+          tout,
+          tca,
+          cost,
+          saved,
           models,
           peak: pk > 0 ? h.indexOf(pk) : null,
           active: ds.filter((x) => x.m > 0).length,
@@ -674,15 +794,14 @@
       }
       function tiles(r) {
         const fav = r.models[0] ? mname(r.models[0].k) : "\u2014";
-        const cost = r.ds.reduce((a, x) => a + (x.c || 0), 0),
-          saved = r.ds.reduce((a, x) => a + (x.sv || 0), 0);
+        const ioSub = sr(r.tin) + "in/" + sr(r.tca) + "ca/" + sr(r.tout) + "out";
         const T = [
-          ["Sessions", num(r.s)],
-          ["Messages", num(r.m)],
-          ["Total tokens", sr(r.tok)],
-          ["Cache saved", usd(saved), 1],
-          ["API value", usd(cost), 1],
-          ["Favorite model", fav],
+          ["Sessions", num(r.s), 0, D.running > 0 ? D.running + " live now" : ""],
+          ["Messages", num(r.m), 0, num(r.t) + " tool calls"],
+          ["Total tokens", sr(r.tok), 0, ioSub],
+          ["Cache saved", usd(r.saved), 1, ""],
+          ["API value", usd(r.cost), 1, ""],
+          ["Favorite model", fav, 0, ""],
         ];
         return (
           '<div class="tiles">' +
@@ -694,9 +813,13 @@
               (t[2] ? ' title="Click to switch USD / ' + LOCAL_CUR + '"' : "") +
               '><span class="k">' +
               t[0] +
-              '</span><span class="v">' +
+              '</span><span class="v' +
+              (t[0] === "Favorite model" && t[1].length > 13 ? " sm" : "") +
+              '">' +
               t[1] +
-              "</span></div>",
+              "</span>" +
+              (t[3] ? '<span class="subl" title="' + t[3] + '">' + t[3] + "</span>" : "") +
+              "</div>",
           ).join("") +
           "</div>"
         );
@@ -713,9 +836,13 @@
           const dt = new Date(st);
           dt.setDate(st.getDate() + i);
           const k = key(dt),
-            c = (day.get(k) || { m: 0 }).m;
-          mx = Math.max(mx, c);
-          cells.push({ k, c, fut: dt > td });
+            dx = day.get(k);
+          const val = dx ? (srcFilter === "all" ? dx.tok : (dx.src && dx.src[srcFilter]) || 0) : 0;
+          const isAg =
+            srcFilter === "ag" ||
+            (srcFilter === "all" && dx && dx.src && (dx.src.ag || 0) >= (dx.src.claude || 0));
+          mx = Math.max(mx, val);
+          cells.push({ k, val, isAg, fut: dt > td });
         }
         let h = '<div class="heat">';
         for (let w = 0; w < 26; w++) {
@@ -726,15 +853,16 @@
               h += '<div class="c f"></div>';
               continue;
             }
-            const t = mx ? x.c / mx : 0,
+            const t = mx ? Math.sqrt(x.val / mx) : 0,
               L = t === 0 ? null : 80 - Math.ceil(t * 4) * 8;
+            const hue = x.isAg ? "var(--ag)" : "var(--accent)";
             h +=
-              '<div class="c" data-tip="' +
+              '<div class="c" data-tip="D|' +
               x.k +
               "|" +
-              x.c +
+              x.val +
               '"' +
-              (L === null ? "" : ' style="background:hsl(var(--accent) ' + L + '%)"') +
+              (L === null ? "" : ' style="background:hsl(' + hue + " " + L + '%)"') +
               "></div>";
           }
           h += "</div>";
@@ -750,20 +878,40 @@
             k = Math.ceil(mx / st);
           if (k > 6) continue;
           const top = st * k;
-          if (
-            !best ||
-            top < best.top ||
-            (top === best.top && Math.abs(k - 4) < Math.abs(best.k - 4))
-          )
+          if (!best || top < best.top || (top === best.top && Math.abs(k - 4) < Math.abs(best.k - 4)))
             best = { st, k, top };
         }
         return Array.from({ length: best.k + 1 }, (_, i) => i * best.st);
+      }
+      function topChatsHtml() {
+        const tc = (D.topChats || []).filter((c) => srcFilter === "all" || c.src === srcFilter).slice(0, 4);
+        if (!tc.length) return "";
+        return (
+          '<div class="sec-h"><span>Top Active Sessions</span><span>Today / All</span></div><div class="rows">' +
+          tc
+            .map(
+              (c) =>
+                '<div class="row"><span class="sq" style="background:' +
+                (c.live ? "#22c55e" : mcolor(c.m || (c.src === "ag" ? "gemini-4-neon-xhigh" : "claude-opus-5-5"), 0)) +
+                '"></span><span class="nm" title="' +
+                c.t.replace(/"/g, "") +
+                '">' +
+                c.t.replace(/</g, "&lt;") +
+                '</span><span class="io">' +
+                (c.todayTok ? sr(c.todayTok) + " today" : "\u2014") +
+                " \u00b7 " +
+                sr(c.tok) +
+                "</span></div>",
+            )
+            .join("") +
+          "</div>"
+        );
       }
       function models(r) {
         const keys = r.models.map((x) => x.k);
         let cols;
         if (range === "today")
-          cols = D.todayh.map((x, i) => ({
+          cols = (D.todayh || []).map((x, i) => ({
             label:
               i % 6 === 0
                 ? i === 0
@@ -775,17 +923,17 @@
                       : i - 12 + " PM"
                 : "",
             tipLabel: String(i).padStart(2, "0") + ":00",
-            bm: x.bm,
+            bm: x.bm || {},
             cm: x.cm || {},
           }));
         else
-          cols = r.ds.map((x, i, a) => ({
+          cols = r.ds.map((x) => ({
             label: "",
             tipLabel: new Date(x.d + "T00:00").toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
             }),
-            bm: x.bm,
+            bm: x.bm || {},
             cm: x.cm || {},
           }));
         if (range !== "today") {
@@ -806,14 +954,18 @@
         });
         const tk = ticks(mx),
           top = tk[tk.length - 1] || 1;
+        const st = (range === "today" ? D.srcTodayTok : D.srcTok) || {};
+        const srcStr = "AG: " + sr(st.ag || 0) + " \u00b7 Claude: " + sr(st.claude || 0);
         let h =
-          '<div class="unitbar"><div class="seg"><button data-u="tokens"' +
+          '<div class="unitbar"><span class="srcsum">' +
+          srcStr +
+          '</span><div class="seg"><button data-u="tokens"' +
           (unit === "tokens" ? ' class="on"' : "") +
           '>Tokens</button><button data-u="usd"' +
           (unit === "usd" ? ' class="on"' : "") +
           ">" +
           cur +
-          '</button></div></div><div class="chart" aria-label="Daily usage by model"><div class="yax">' +
+          '</button></div></div><div class="chart" aria-label="Usage by model"><div class="yax">' +
           tk.map((t) => "<span>" + (unit === "usd" ? money(t) : sr(t)) + "</span>").join("") +
           '</div><div class="plot">';
         cols.forEach((c, ci) => {
@@ -827,7 +979,7 @@
                   '<i style="height:' +
                   (val(s) / top) * 100 +
                   "%;background:" +
-                  color(s.i) +
+                  mcolor(s.k, s.i) +
                   '"></i>',
               )
               .join("") +
@@ -845,16 +997,21 @@
             .map(
               (x, i) =>
                 '<div class="row"><span class="sq" style="background:' +
-                color(i) +
-                '"></span><span class="nm">' +
+                mcolor(x.k, i) +
+                '"></span><span class="nm" title="' +
+                x.k +
+                '">' +
                 mname(x.k) +
                 '</span><span class="io">' +
+                sr(x.v) +
+                " (" +
                 sr(x.u[0]) +
-                " in \u00b7 " +
+                "in/" +
+                sr(x.u[2]) +
+                "ca/" +
                 sr(x.u[1]) +
-                " out (" +
-                usd(x.c) +
-                ')</span><span class="pc">' +
+                "out)</span>" +
+                '<span class="pc">' +
                 ((x.v / (r.tok || 1)) * 100).toFixed(1) +
                 "%</span></div>",
             )
@@ -870,9 +1027,9 @@
         return h;
       }
       function derive() {
-        day = new Map(D.days.map((x) => [x.d, x]));
+        day = new Map((D.days || []).map((x) => [x.d, x]));
         STREAK = (() => {
-          const s = new Set(D.days.filter((x) => x.m > 0).map((x) => x.d));
+          const s = new Set((D.days || []).filter((x) => x.m > 0).map((x) => x.d));
           let n = 0,
             d = todayDate();
           while (s.has(key(d))) {
@@ -883,13 +1040,16 @@
         })();
         ALL = (() => {
           let m = 0;
-          D.days.forEach((x) => {
+          (D.days || []).forEach((x) => {
             m += x.m;
           });
-          const act = D.days.filter((x) => x.m > 0).length;
+          const act = (D.days || []).filter((x) => x.m > 0).length;
           return { avg: act ? m / act : 0 };
         })();
-        TODAYTOK = D.todayh.reduce((a, x) => a + Object.values(x.bm).reduce((p, q) => p + q, 0), 0);
+        TODAYTOK = (D.todayh || []).reduce(
+          (a, x) => a + Object.values(x.bm || {}).reduce((p, q) => p + q, 0),
+          0,
+        );
       }
       derive();
       const ACTS = [
@@ -897,8 +1057,8 @@
         ["listening to Abbey Road", 47],
         ["a yoga class", 60],
         ["a World Cup soccer match", 90],
-        ["a half marathon (average time)", 120],
-        ["the movie Inception", 148],
+        ["a half marathon", 120],
+        ["watching Inception", 148],
         ["watching Titanic", 195],
         ["a transatlantic flight", 420],
       ];
@@ -916,37 +1076,29 @@
         ...BOOKS.map((b) =>
           L((r) => {
             const x = times(r.tok / b[1]);
-            return x && "You\u2019ve used ~" + x + "\u00d7 more tokens than " + b[0] + ".";
+            return x && "~" + x + "\u00d7 more tokens than " + b[0] + ".";
           }),
         ),
         ...ACTS.map((a) =>
           L((r) => {
-            const x = times((D.longestH * 60) / a[1]);
-            return x && "Your longest session ran ~" + x + "\u00d7 longer than " + a[0] + ".";
+            const x = times(((D.longestH || 0) * 60) / a[1]);
+            return x && "Longest session ran ~" + x + "\u00d7 longer than " + a[0] + ".";
           }),
         ),
         L((r) => {
-          const x = times(D.activeH / 8);
-          return (
-            x &&
-            "You\u2019ve spent ~" +
-              x +
-              "\u00d7 more time with Claude Code than one eight-hour working day."
-          );
+          const x = times((D.activeH || 0) / 8);
+          return x && "Spent ~" + x + "\u00d7 more time coding with AI than an 8h workday.";
         }),
         L((r) => {
           const x = times(TODAYTOK / 22e3);
-          return (
-            x &&
-            "Today alone, you\u2019ve used ~" + x + "\u00d7 more tokens than The Little Prince."
-          );
+          return x && "Today alone: ~" + x + "\u00d7 more tokens than The Little Prince.";
         }),
         L((r) => {
           const x = times(STREAK);
           return x && "You\u2019ve shown up " + x + " days in a row.";
         }),
       ];
-      const LSK = "cc_lines_v1";
+      const LSK = "cc_lines_v2";
       let lineId = null;
       function store() {
         try {
@@ -993,17 +1145,19 @@
         return "";
       }
       function parallel(r) {
-        const today = range === "today";
-        const ds = r.ds;
-        const most = today ? Math.max(0, ...D.todayConc) : Math.max(0, ...ds.map((x) => x.p || 0));
+        const today = range === "today",
+          ds = r.ds;
+        const conc = D.todayConc || Array(144).fill(0);
+        const most = today ? Math.max(0, ...conc) : Math.max(0, ...ds.map((x) => x.p || 0));
+        const rec = D.record || { n: 0, at: (D.today || "2026-01-01") + " 00:00" };
         const T = [
-          ["Running now", String(D.running)],
+          ["Running now", String(D.running || 0)],
           ["Most at once", String(most)],
           [
             "Record",
-            D.record.n +
+            rec.n +
               " \u00b7 " +
-              new Date(D.record.at.replace(" ", "T")).toLocaleDateString("en-US", {
+              new Date(rec.at.replace(" ", "T")).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
               }),
@@ -1024,18 +1178,19 @@
           ).join("") +
           "</div>";
         if (today) {
-          const mx = Math.max(1, ...D.todayConc),
+          const mx = Math.max(1, ...conc),
             W = 100 / 144;
+          const flanes = (D.lanes || []).filter((l) => srcFilter === "all" || (l.src || "claude") === srcFilter);
           h +=
             '<div class="lanes"><div class="lane at"><span class="ln">At once</span><div class="tr">' +
-            D.todayConc
+            conc
               .map((c, i) =>
                 c
                   ? '<i style="left:' +
                     i * W +
                     "%;width:" +
                     W +
-                    "%;background:hsl(var(--accent) " +
+                    "%;background:hsl(var(--ag) " +
                     (80 - Math.ceil((c / mx) * 4) * 8) +
                     '%)" data-tip="AT|' +
                     i +
@@ -1046,9 +1201,10 @@
               )
               .join("") +
             '<span class="now" style="left:' +
-            D.nowIdx * W +
+            (D.nowIdx || 0) * W +
             '%"></span></div></div>';
-          D.lanes.forEach((l) => {
+          flanes.forEach((l) => {
+            const col = l.src === "ag" ? "hsl(199 85% 58%)" : "hsl(15 63% 64%)";
             h +=
               '<div class="lane"><span class="ln" title="' +
               l.t.replace(/"/g, "") +
@@ -1058,15 +1214,11 @@
               l.s
                 .map(
                   (s) =>
-                    '<i style="left:' +
-                    s * W +
-                    "%;width:" +
-                    W +
-                    '%;background:hsl(var(--accent) 64%)"></i>',
+                    '<i style="left:' + s * W + "%;width:" + W + "%;background:" + col + '"></i>',
                 )
                 .join("") +
               '<span class="now" style="left:' +
-              D.nowIdx * W +
+              (D.nowIdx || 0) * W +
               '%"></span></div></div>';
           });
           h +=
@@ -1082,7 +1234,7 @@
               )
               .join("") +
             "</div></div>" +
-            (D.lanes.length ? "" : '<span class="empty">No sessions yet today</span>');
+            (flanes.length ? "" : '<span class="empty">No sessions yet today</span>');
         } else {
           const cols = ds.map((x) => ({
             tipLabel: new Date(x.d + "T00:00").toLocaleDateString("en-US", {
@@ -1107,7 +1259,7 @@
                   c.p +
                   '"><i style="height:' +
                   (c.p / top) * 100 +
-                  '%;background:hsl(var(--accent) 64%)"></i></div>',
+                  '%;background:hsl(var(--ag) 58%)"></i></div>',
               )
               .join("") +
             '</div><div class="xax">' +
@@ -1117,32 +1269,56 @@
             "</div></div>";
         }
         h +=
-          '<span class="rec">Your record: ' +
-          D.record.n +
-          " sessions running at the same time, " +
-          new Date(D.record.at.replace(" ", "T")).toLocaleString("en-US", {
+          '<span class="rec">Record: ' +
+          rec.n +
+          " sessions at once (" +
+          new Date(rec.at.replace(" ", "T")).toLocaleString("en-US", {
             month: "short",
             day: "numeric",
             hour: "numeric",
             minute: "2-digit",
           }) +
-          ".</span>";
+          ").</span>";
         window._cols = null;
         return h;
       }
+      function footHtml(r) {
+        const ts = (D.computed || "").slice(11);
+        const msVal = D.rustMs != null ? D.rustMs : D.scanMs;
+        const meta = [];
+        if (D.files) meta.push(D.files + " files");
+        if (msVal != null) meta.push(msVal + "ms");
+        if (ts) meta.push(ts);
+        return (
+          '<div class="foot"><span class="line" id="line" title="Click for another">' +
+          lineText(r) +
+          '</span><span class="u">' +
+          meta.join(" \u00b7 ") +
+          "</span></div>"
+        );
+      }
+      function syncButtons() {
+        document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.t === tab));
+        document.querySelectorAll("#ranges button").forEach((x) => x.classList.toggle("on", x.dataset.r === range));
+        document.querySelectorAll("#sources button").forEach((x) => x.classList.toggle("on", x.dataset.src === srcFilter));
+        const b = document.getElementById("liveBadge");
+        if (b) {
+          if (D.demo) {
+            b.innerHTML = '<span class="live-dot demo"></span>Rust+Py \u00b7 Demo';
+          } else {
+            const label = D.engine === "rust+py" ? "Rust+Py" : "Python";
+            const ts = (D.computed || "").slice(11);
+            b.innerHTML = '<span class="live-dot"></span>' + label + " \u00b7 Live" + (ts ? " " + ts : "");
+          }
+        }
+      }
       function render() {
+        syncButtons();
         const r = ranged(),
           B = document.getElementById("body");
         B.innerHTML =
-          tab === "overview"
-            ? tiles(r) +
-              heat() +
-              '<div class="foot"><span class="line" id="line" title="Click for another">' +
-              lineText(r) +
-              "</span></div>"
-            : tab === "models"
-              ? models(r)
-              : parallel(r);
+          (tab === "overview" ? tiles(r) + heat() + topChatsHtml() : tab === "models" ? models(r) : parallel(r)) +
+          footHtml(r);
         const ln = document.getElementById("line");
         if (ln)
           ln.onclick = () => {
@@ -1173,10 +1349,6 @@
           .forEach(
             (b) =>
               (b.onclick = () => {
-                document
-                  .getElementById(id)
-                  .querySelectorAll("button")
-                  .forEach((x) => x.classList.toggle("on", x === b));
                 set(b.dataset[attr]);
                 render();
               }),
@@ -1184,6 +1356,7 @@
       }
       seg("tabs", "t", (v) => (tab = v));
       seg("ranges", "r", (v) => (range = v));
+      seg("sources", "src", (v) => (srcFilter = v));
       const tip = document.getElementById("tip");
       document.addEventListener("mousemove", (e) => {
         const c = e.target.closest("[data-tip]"),
@@ -1203,16 +1376,16 @@
               " at once</b>";
           } else if (p[0] === "P") {
             html = "<b>" + p[1] + " \u2014 " + p[2] + " at once</b>";
-          } else {
+          } else if (p[0] === "D") {
             html =
               "<b>" +
-              new Date(p[0] + "T00:00").toLocaleDateString("en-US", {
+              new Date(p[1] + "T00:00").toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
               }) +
               " \u2014 " +
-              num(+p[1]) +
-              "</b>";
+              sr(+p[2]) +
+              " tokens</b>";
           }
         } else if (b && window._cols) {
           const col = window._cols[+b.dataset.col];
@@ -1220,13 +1393,15 @@
             "<b>" +
             col.tipLabel +
             " \u2014 " +
+            sr(col.sum) +
+            " (" +
             usd(col.usdSum) +
-            "</b>" +
+            ")</b>" +
             col.seg
               .map(
                 (s) =>
                   '<span style="--dot:' +
-                  color(s.i) +
+                  mcolor(s.k, s.i) +
                   '">' +
                   mname(s.k) +
                   ": " +
@@ -1247,17 +1422,21 @@
         tip.style.top = e.clientY + 14 + "px";
       });
       window.CCS_UPDATE = function (x) {
-        if (!x || x.computed === D.computed) return;
+        if (!x) return;
+        if (x.ts && x.ts === D.ts) return;
+        if (!x.ts && x.computed === D.computed) return;
         D = x;
         derive();
         render();
       };
-      setInterval(() => {
-        const s = document.createElement("script");
-        s.src = "stats-data.js?t=" + Date.now();
-        s.onload = s.onerror = () => s.remove();
-        document.head.appendChild(s);
-      }, 60000);
+      if (!D.demo) {
+        setInterval(() => {
+          const s = document.createElement("script");
+          s.src = "stats-data.js?t=" + Date.now();
+          s.onload = s.onerror = () => s.remove();
+          document.head.appendChild(s);
+        }, 15000);
+      }
       render();
     </script>
   </body>
