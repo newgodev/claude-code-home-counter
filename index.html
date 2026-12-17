@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Claude Code &amp; Antigravity Stats</title>
+    <title>stushower — Claude Code &amp; Antigravity Stats</title>
     <style>
       :root {
         color-scheme: dark;
@@ -51,11 +51,44 @@
         border-radius: 12px;
         background: var(--card);
       }
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .brand-l {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        min-width: 0;
+      }
+      .bname {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--txt);
+      }
+      .bsub {
+        font-size: 11px;
+        color: var(--faint);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pill-r {
+        font-size: 10.5px;
+        color: var(--faint);
+        white-space: nowrap;
+      }
       .head {
         display: flex;
         align-items: center;
         gap: 4px;
         min-width: 0;
+        margin-top: -4px;
       }
       .seg {
         display: flex;
@@ -450,6 +483,13 @@
   </head>
   <body>
     <div class="card" id="card">
+      <div class="brand">
+        <div class="brand-l">
+          <span class="bname">stushower</span>
+          <span class="bsub">Claude Code &middot; Antigravity</span>
+        </div>
+        <span class="badge" id="liveBadge"><span class="live-dot"></span>Live</span>
+      </div>
       <div class="head">
         <div class="seg" id="tabs">
           <button data-t="overview" class="on">Overview</button
@@ -468,7 +508,7 @@
           ><button data-src="ag">Antigravity</button
           ><button data-src="claude">Claude</button>
         </div>
-        <span class="badge" id="liveBadge"><span class="live-dot"></span>Live</span>
+        <span class="pill-r" id="rightNote">100% local</span>
       </div>
       <div class="body" id="body"></div>
     </div>
@@ -1311,6 +1351,8 @@
             b.innerHTML = '<span class="live-dot"></span>' + label + " \u00b7 Live" + (ts ? " " + ts : "");
           }
         }
+        const rn = document.getElementById("rightNote");
+        if (rn) rn.textContent = D.demo ? "newgodev/stushower" : "100% local";
       }
       function render() {
         syncButtons();
@@ -1421,7 +1463,7 @@
         tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px";
         tip.style.top = e.clientY + 14 + "px";
       });
-      window.CCS_UPDATE = function (x) {
+      window.STUSHOWER_UPDATE = window.CCS_UPDATE = function (x) {
         if (!x) return;
         if (x.ts && x.ts === D.ts) return;
         if (!x.ts && x.computed === D.computed) return;
