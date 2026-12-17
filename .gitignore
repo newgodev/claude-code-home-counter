@@ -2,5 +2,17 @@ board.html
 stats-data.js
 .counter-cache.json
 .counter-cache.json.tmp
+.counter-cache-rs.json
+.counter-cache-rs.json.tmp
+.counter-out-rs.json
+.counter-out-rs.json.tmp
+.ag-meta.json
+.ag-meta.json.tmp
+counter-core
+counter-core.exe
+ngstats-core
+ngstats-core.exe
+rust/target/
 __pycache__/
 *.pyc
+*.tmp
