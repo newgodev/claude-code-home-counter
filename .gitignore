@@ -6,8 +6,16 @@ stats-data.js
 .counter-cache-rs.json.tmp
 .counter-out-rs.json
 .counter-out-rs.json.tmp
+.stushower-cache.json
+.stushower-cache.json.tmp
+.stushower-cache-rs.json
+.stushower-cache-rs.json.tmp
+.stushower-out-rs.json
+.stushower-out-rs.json.tmp
 .ag-meta.json
 .ag-meta.json.tmp
+stushower-core
+stushower-core.exe
 counter-core
 counter-core.exe
 ngstats-core

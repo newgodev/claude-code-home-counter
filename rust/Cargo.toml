@@ -1,8 +1,8 @@
 [package]
-name = "counter-core"
+name = "stushower-core"
 version = "0.2.0"
 edition = "2021"
-description = "Multi-core incremental Rust scanner for Claude Code and Google Antigravity transcripts"
+description = "stushower — multi-core incremental Rust scanner for Claude Code and Google Antigravity transcripts"
 license = "MIT"
 
 [dependencies]

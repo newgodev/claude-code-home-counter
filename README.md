@@ -1,13 +1,13 @@
-# claude-code-home-counter
+# stushower
 
 Your own local usage stats board for **Claude Code** and **Google Antigravity** — sessions, messages,
 tokens (`in / cache / out`), estimated API value, a 26-week dual-hue heatmap, live "running now"
 lanes, and per-model breakdown. Built entirely from the transcripts already on your machine.
 **Nothing is ever uploaded.**
 
-**[Live Interactive Demo](https://newgodev.github.io/claude-code-home-counter/)**
+**[Live Interactive Demo](https://newgodev.github.io/stushower/)**
 
-![demo](docs/demo.jpg)
+![stushower demo](docs/demo.jpg)
 
 A single self-contained HTML card powered by a hybrid **HTML + Rust + Python** pipeline. Works out
 of the box with pure Python, and automatically accelerates with the multi-core Rust scanner when
@@ -25,20 +25,21 @@ compiled. Open it in any browser, keep it on a second monitor, or let it live-re
 ## Quick start (zero dependencies)
 
 ```bash
-git clone https://github.com/newgodev/claude-code-home-counter
-cd claude-code-home-counter
-python counter.py
+git clone https://github.com/newgodev/stushower
+cd stushower
+python stushower.py
 ```
 
-That writes `board.html` + `stats-data.js` next to `counter.py` and opens `board.html`.
+That writes `board.html` + `stats-data.js` next to `stushower.py` and opens `board.html`.
+(`python counter.py` also works as a backwards-compatible alias.)
 
 Keep it live (the page polls `stats-data.js` every 15s automatically):
 
 ```bash
-python counter.py --watch 60
+python stushower.py --watch 60
 ```
 
-Or schedule `python /path/to/counter.py --no-open` every minute with cron / Task Scheduler.
+Or schedule `python /path/to/stushower.py --no-open` every minute with cron / Task Scheduler.
 
 ## Optional: Enable the Rust Multi-Core Engine (~7× faster)
 
@@ -49,8 +50,8 @@ cd rust
 cargo build --release
 ```
 
-`counter.py` automatically detects `rust/target/release/counter-core` (or `.exe`) and switches to
-`Rust+Py` mode — scanning across all CPU cores with Rayon and incrementally reading Antigravity
+`stushower.py` automatically detects `rust/target/release/stushower-core` (or `.exe`) and switches
+to `Rust+Py` mode — scanning across all CPU cores with Rayon and incrementally reading Antigravity
 transcripts from the last committed newline byte offset. Pass `--no-rust` anytime to force the
 built-in pure-Python scanner.
 
@@ -59,19 +60,19 @@ built-in pure-Python scanner.
 Paste this to Claude Code or Antigravity, and it will do the whole thing:
 
 ```
-Set up claude-code-home-counter for me:
-1. git clone https://github.com/newgodev/claude-code-home-counter
-2. (Optional, if cargo is installed) cd claude-code-home-counter/rust && cargo build --release
-3. Run: python claude-code-home-counter/counter.py
+Set up stushower for me:
+1. git clone https://github.com/newgodev/stushower
+2. (Optional, if cargo is installed) cd stushower/rust && cargo build --release
+3. Run: python stushower/stushower.py
    (it reads my local ~/.claude/projects and ~/.gemini/antigravity/ and writes board.html + stats-data.js)
 4. Open board.html in my browser and tell me the full path.
-5. To keep it live, start `python claude-code-home-counter/counter.py --watch 60` in the background.
+5. To keep it live, start `python stushower/stushower.py --watch 60` in the background.
 Everything runs locally; do not upload any of my data anywhere.
 ```
 
 ## Privacy
 
-`counter.py` (and `counter-core`) only reads `~/.claude/projects` and `~/.gemini/antigravity/` on
+`stushower.py` (and `stushower-core`) only reads `~/.claude/projects` and `~/.gemini/antigravity/` on
 your own computer (opening `conversation_summaries.db` strictly read-only) and writes local output
 files. No network calls, no telemetry, nothing leaves the machine. The repo ships only code and a
 demo page (`index.html` / `docs/demo.jpg`) with synthetic fake numbers — none of your data is in it.
@@ -80,11 +81,11 @@ demo page (`index.html` / `docs/demo.jpg`) with synthetic fake numbers — none 
 
 - A **session** is one top-level Claude Code transcript file or one top-level Antigravity conversation; **messages** counts user/assistant/system/attachment turns (`USER_INPUT` / `PLANNER_RESPONSE` in Antigravity).
 - **Tokens** sum input + output + cache-read (+ cache-write for Claude Code) across every turn with usage telemetry. Cache reads are usually the largest share — that is real context volume processed by the API.
-- **API value** prices each turn once (de-duplicated by message id for Claude Code) using the public list prices in `counter.py` / `rust/src/main.rs`.
+- **API value** prices each turn once (de-duplicated by message id for Claude Code) using the public list prices in `stushower.py` / `rust/src/main.rs`.
 - **Cache saved** is the discount cache reads receive versus full input price.
 - Subagent transcripts (`subagents/agent-*.jsonl` and nested Antigravity subagents) are included in tokens and cost without inflating top-level session counts.
 
-Edit the `PRICE` table in `counter.py` / `rust/src/main.rs` or the `CUR` rates in `template.html` any time.
+Edit the `PRICE` table in `stushower.py` / `rust/src/main.rs` or the `CUR` rates in `template.html` any time.
 
 ## License
 
